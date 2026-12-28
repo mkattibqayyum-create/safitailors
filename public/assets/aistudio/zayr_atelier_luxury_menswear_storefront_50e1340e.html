@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zayr Atelier — Luxury Menswear Storefront</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B88B4A',
+        'light-primary': '#4E051A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6B1D2F',
+        'light-on-primary-container': '#EE8495',
+        'light-secondary': '#7D571B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC981',
+        'light-on-secondary-container': '#785216',
+        'light-tertiary': '#002C16',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004425',
+        'light-on-tertiary-container': '#76B189',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#22191A',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E7D6D7',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F1',
+        'light-surface-container': '#FBEAEB',
+        'light-surface-container-high': '#F5E4E5',
+        'light-surface-container-highest': '#EFDFDF',
+        'light-on-surface': '#22191A',
+        'light-surface-variant': '#F7DCDE',
+        'light-on-surface-variant': '#544244',
+        'light-outline': '#877274',
+        'light-outline-variant': '#DAC0C2',
+        'light-inverse-surface': '#382E2F',
+        'light-inverse-on-surface': '#FEEDEE',
+        'light-inverse-primary': '#FFB2BC',
+        'dark-primary': '#FFB2BC',
+        'dark-on-primary': '#5E1326',
+        'dark-primary-container': '#6B1D2F',
+        'dark-on-primary-container': '#EE8495',
+        'dark-secondary': '#F0BE78',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#624002',
+        'dark-on-secondary-container': '#DDAD68',
+        'dark-tertiary': '#97D4AA',
+        'dark-on-tertiary': '#00391E',
+        'dark-tertiary-container': '#004425',
+        'dark-on-tertiary-container': '#76B189',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#191112',
+        'dark-on-background': '#EFDFDF',
+        'dark-surface': '#191112',
+        'dark-surface-dim': '#191112',
+        'dark-surface-bright': '#413738',
+        'dark-surface-container-lowest': '#140C0D',
+        'dark-surface-container-low': '#22191A',
+        'dark-surface-container': '#261D1E',
+        'dark-surface-container-high': '#312829',
+        'dark-surface-container-highest': '#3C3233',
+        'dark-on-surface': '#EFDFDF',
+        'dark-surface-variant': '#544244',
+        'dark-on-surface-variant': '#DAC0C2',
+        'dark-outline': '#A28B8D',
+        'dark-outline-variant': '#544244',
+        'dark-inverse-surface': '#EFDFDF',
+        'dark-inverse-on-surface': '#382E2F',
+        'dark-inverse-primary': '#9A4152',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '56px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'media-zoom': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'media-zoom': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'media-zoom': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full py-gutter-xl px-gutter-md lg:px-gutter-xl flex justify-center items-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Single Rounded Border Showcase Container -->
+    <div class="w-full max-w-[1200px] rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden">
+
+      <!-- 1. Top Navigation Bar -->
+      <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg lg:px-page-margin py-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-lg">
+          <a href="#top" class="flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span class="font-headline text-headline-md tracking-tight text-light-primary" data-design-text-token="headline-md">ZAYR ATELIER</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+            <a href="#shop" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Shop</a>
+            <a href="#new-arrivals" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">New Arrivals</a>
+            <a href="#best-sellers" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Best Sellers</a>
+            <a href="#lookbook" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Lookbook</a>
+            <a href="#our-story" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Our Story</a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search collection" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface bg-transparent hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            </button>
+
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Shopping bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface bg-transparent hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- 2. Hero Banner -->
+        <section aria-label="Featured seasonal campaign" class="relative w-full min-h-[520px] flex items-center overflow-hidden bg-light-inverse-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5wJyj_-b-IM116yzgoWjLZmBlZm8tWr05KuI8ggr_eq6SIPI_Gyo9U2GUJ10h49EYCdCf_NoCO4Y1Y8E9WmWHKfknoLFY89bpD2d3HHXIdEGwdiMUQoWs4o8kb0kyf3PgMzVm3G-Gyjvx7lJ64zJTlgigdr3kJe6uvHpIrtAt3InGT610e92jlgyVpO6QuCcyijUtXSSGduixXdLE-Guhc-KkDwxuM-dqkWWHtV6DWa3DJ04VhA" alt="Gentleman wearing a tailored oxblood silk bandhgala jacket over an ivory kurta in a sunlit heritage courtyard" class="absolute inset-0 w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-light-inverse-surface/90 via-light-inverse-surface/55 to-transparent"></div>
+
+          <div class="relative z-10 w-full px-gutter-lg lg:px-page-margin py-section-lg">
+            <div class="max-w-lg flex flex-col items-start gap-gutter-md">
+              <span class="font-label text-label-sm text-light-secondary-container uppercase tracking-widest" data-design-text-token="label-sm">
+                Autumn / Winter Atelier
+              </span>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+                Tailored for Quiet Distinction
+              </h1>
+              <p class="font-body text-body-lg text-light-inverse-on-surface text-pretty max-w-prose" data-design-text-token="body-lg">
+                Hand-loomed silks, long-staple Egyptian cottons, and architectural silhouettes cut for effortless presence.
+              </p>
+              <div class="pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3 font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg">Explore Collection</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Shop by Category -->
+        <section id="shop" class="px-gutter-lg lg:px-page-margin py-section-sm border-b border-light-outline-variant bg-light-surface">
+          <div class="flex flex-col items-center gap-gutter-xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-center" data-design-text-token="headline-lg">
+              Shop by Category
+            </h2>
+
+            <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-lg justify-items-center">
+              <a href="#kurtas" class="group flex flex-col items-center gap-gutter-sm text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                <div class="w-28 h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest p-1 transition-colors duration-state-change group-hover:border-light-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_gtt_4tVzkYlBXjUXsoGf_PTjtPxpastfcSJRf8L_4Ugm6eM4DvX1-7hrUp2yDTQ6kj8Ui8QyTXwfYqZMxixxnQjUb3xhMKklPBFOi-LIAiielPfQexEta5iVkGKfT05RMnDHatxYBaOZpSDGcE5Zd83M_BhpgDgic-tK6XRCKb8JzFAyCH8B12d-UWgtHw4k3hIGCPsfGLHiJ6U_9GWWqZq8j7zrDvtW2on1Ckct8HgpjA" alt="Tailored ivory raw-silk kurta" class="w-full h-full object-cover rounded-full transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Kurtas</span>
+              </a>
+
+              <a href="#dress-shirts" class="group flex flex-col items-center gap-gutter-sm text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                <div class="w-28 h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest p-1 transition-colors duration-state-change group-hover:border-light-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZpdWTdm1DhNFn_X-kUtpJmRsBvXsXku052Zn6HZAymivSt0vLfcGRcGJrTBNAzzNggeRZs9NctXia2Ky9Yxvnaqq2WFoCSlT_ahphfmrdi0OxDheWnleYWl-lNixOSE9hDSoAID7kaN9KE-cNV3enlSFvyGtlWrMb0-eq_d5dG9HyKQwNoQzUXl0OZ4UOCuPPbqr-cxrvvzsq1a3Znzpk5Wws9DUQdZF-z13UgkND3tZqCg" alt="Crisp ivory Egyptian cotton dress shirt" class="w-full h-full object-cover rounded-full transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Dress Shirts</span>
+              </a>
+
+              <a href="#waistcoats" class="group flex flex-col items-center gap-gutter-sm text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                <div class="w-28 h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest p-1 transition-colors duration-state-change group-hover:border-light-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZpq5ysf821gz6AErw8poXXl9hSjD38XZ0yifImi9i5TETaxFB5V8ae5_Paugk69zodKcKT_ceF1pVByBSVz4pIX5ieBd7yzccw0lo6d-1yTjq0e8AijZVqntk8LQO2hKlxAVj6gArenNbRTI1tIcwVlobZcaNNEe0aceaP14PBdRTo3OnWJGq7KpV9IJaI0dzw-htgkkL1ztMj1QGtqS9FY4IZbnjBDA36faIhYzIMqfO4koGlRo" alt="Deep oxblood wool-silk waistcoat" class="w-full h-full object-cover rounded-full transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Waistcoats</span>
+              </a>
+
+              <a href="#trousers" class="group flex flex-col items-center gap-gutter-sm text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                <div class="w-28 h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest p-1 transition-colors duration-state-change group-hover:border-light-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-xUzA0Jc64KobvuFjYv3avR-alRfOEqOkcW-45Ye4djmDOn0Lz-yDEJT5oKh1TQ3TtkhtgTglI7qgy_pRchBS6DWx_ZLiXFNU6fc3RvLobrtuI73sPktdb8BlBH6g1M2fqsxOVv4_-TmXTXCvAxJZn3qGz9OHPue6JdpzHLhT2Cl1r4tuY7_CXsIV2_pxhJORjunbjlUIOv7eAeNyxg_B4ktLuWRdo9MbSWUBOluB4tZewx3c" alt="Pleated tailored wool trousers" class="w-full h-full object-cover rounded-full transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Trousers</span>
+              </a>
+
+              <a href="#new-arrivals" class="group flex flex-col items-center gap-gutter-sm text-center col-span-2 sm:col-span-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                <div class="w-28 h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest p-1 transition-colors duration-state-change group-hover:border-light-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYVAz4hyv4VhRkBIsX0NCGYM819CjQf52AjoRgNmRQgaQMbPlEStSp29kXYHd5Za2V_dmAB06mefu9KKjPzXKH8suuovjO8iwTPYczr45xw42UnJ2MPZjatwvBCeAxVmK3NEz_bVFlrkpD5RSkMbRd1L_3PAlGwVPJvYfshgI7HZhYuACMJ5XFyHAhMhsiilkAnIn_6F0b5srwlgA_OhnWU3n_qvkeA-oQV8r2icOko6si_8neXbq0caU" alt="Burgundy cashmere pocket square and brass cufflinks" class="w-full h-full object-cover rounded-full transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">New Arrivals</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Collection Feature Banner -->
+        <section id="lookbook" class="px-gutter-lg lg:px-page-margin py-section-sm bg-light-surface">
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div class="lg:col-span-5 p-gutter-xl lg:p-section-sm flex flex-col justify-center items-start gap-gutter-md">
+              <span class="font-label text-label-sm text-light-secondary uppercase tracking-widest" data-design-text-token="label-sm">
+                Seasonal Edit
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface uppercase text-balance" data-design-text-token="headline-lg">
+                THE HERITAGE ARCHIVE
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                Small-batch ceremonial kurtas, structured waistcoats, and pleated wool trousers finished with natural horn buttons and hand-rolled hems.
+              </p>
+              <div class="pt-gutter-xs">
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-light-surface-container-lowest px-gutter-xl py-3 font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg">Discover Craft</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 min-h-[300px] lg:min-h-[360px] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPjFnllHpj56zObUYsQzROMLK7plyfYC79AufFsxOQvMjmsmzMsPYiuJLBDIioU6VXTDzS2W95JntgZRrnuBC3FKUCkjM2ZaHCW--39KVw9sXBfgnHGq5B3R1uBcklf85Lpb3LVhXVK78WlDWrqlNk598Am4ugEGFpVuQ6l7HSgmWCmcUZ13aL2vO7MYHNDl88y6jSctHhCT_x6ILaPWOZ_UOhfbdJjgWoFFTHHglRzV5X1GxYY7Q8uI1fug" alt="Flat-lay arrangement of folded ivory silk kurta, oxblood waistcoat, espresso leather loafers, and brass watch on travertine stone" class="w-full h-full object-cover object-center">
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Value Propositions Strip -->
+        <section aria-label="Atelier standards" class="px-gutter-lg lg:px-page-margin py-gutter-xl border-y border-light-outline-variant bg-light-surface-container-lowest">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">texture</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pure Heritage Fabrics</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mulberry silk &amp; Giza cotton</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">straighten</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Bespoke Tailoring</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Precision single-needle cut</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Limited Editions</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Numbered small-batch runs</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Global Dispatch</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Complimentary garment care</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Best Sellers 5-Column Product Grid -->
+        <section id="best-sellers" class="px-gutter-lg lg:px-page-margin py-section-sm bg-light-surface">
+          <div class="flex flex-col gap-gutter-xl">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Best Sellers
+              </h2>
+              <a href="#all-products" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary uppercase tracking-wider hover:underline underline-offset-4" data-design-text-token="label-lg">
+                <span>View All</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+              <!-- Product 1 -->
+              <a href="#product-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <div class="aspect-[3/4] w-full bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-9DyE6rquK4y0vFHgkpaMb5qtym7NCYbZ9ktnTqC2_FseZ5xWTbvkv1-Ei1oj6rpjCSxkmd1jA3jwbFfP32BVFWGy3oxrL6DxIZGxhd3mTPXIUW89wpFyWweEY0RWR97bZ_6sHAzs_SmriH3BqSRkB6kfthuqo8909M8ZOUqWNiyknndZ-_47s7fkjoPrQoOpen-Pl8NB0wnBNNV5BHl0x2iP23dX-oB3y3h3NCNWtqn_" alt="Ivory Raw-Silk Kurta" class="w-full h-full object-cover object-top transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <div class="p-gutter-md flex flex-col justify-between flex-1 gap-gutter-sm">
+                  <header>
+                    <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Ivory Raw-Silk Kurta</h3>
+                  </header>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$285</span>
+                    <span class="inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                      <span class="material-symbols-outlined text-[15px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      4.9 (128)
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Product 2 -->
+              <a href="#product-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <div class="aspect-[3/4] w-full bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhM7mYJPe--KJNIdublx_D_RQiyNvK0GhkJd2X-gzSOSlCGO-XlYrVhsYfBCpnz8RchGWlGh3S4DbbDdew4DQjTUU4TQguOo2lSWzgCgps2eWU4potaEGYRLfTzzSP7XVBSdJOYTNce4OMl7nIVOB7M5MR47LIC0JNFu6AFnYpQKc4S8Neb3s70rcQytF1qF0TFXNevVKn0MVrqhT14u9DGT0R9LhMbr34vEkZvj8FR5sG" alt="Oxblood Wool Waistcoat" class="w-full h-full object-cover object-top transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <div class="p-gutter-md flex flex-col justify-between flex-1 gap-gutter-sm">
+                  <header>
+                    <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Oxblood Wool Waistcoat</h3>
+                  </header>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$340</span>
+                    <span class="inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                      <span class="material-symbols-outlined text-[15px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      4.8 (94)
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Product 3 -->
+              <a href="#product-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <div class="aspect-[3/4] w-full bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPcdkiUbv67qAhPst1NNJoHJQ8QnoUxZDJuUKSE2iPBpdtNjVGgtcOZ0XVN4PYf6xZKt-fCdfvwQtzqWybcZWWJmv3CfeDc7xBZIEDdNlbXQjcyckvkXCx2lCpVfvXi3xMzsZVRbEQuIm5Oddy7TRuWugs7_J24_oUKXMBAFaMJAqcWzWRZqPBpVdnYd_r1xD-A8RCCnr-njZh7sPt47-lB4b9ftKrBMaRnRq6sozbSzY" alt="Sand Linen Dress Shirt" class="w-full h-full object-cover object-top transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <div class="p-gutter-md flex flex-col justify-between flex-1 gap-gutter-sm">
+                  <header>
+                    <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Sand Linen Dress Shirt</h3>
+                  </header>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$210</span>
+                    <span class="inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                      <span class="material-symbols-outlined text-[15px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      4.9 (76)
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Product 4 -->
+              <a href="#product-4" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <div class="aspect-[3/4] w-full bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGZsKGxH2b0vsnf6Mk_6nI_Vh8yPfuYyvnYExwLvB7cEikcQamPALWgekEQv-cUdWbUvAmRjsEnvBRn6U4f7wKBcakFWE0HB1vKbEOFcxRA04pl5k5fo_DR9YinHSf1kzdU5g-cgIkX8JAKrH6F5HOoKhlekaCdW7J1ncdAEEe4b3LCH8PFXy7ZIVuCGCJElvSR6Yjqcd8THWWctwbY7BHkAvsoh9AobOPo5-lPyKUVxF6" alt="Charcoal Heritage Achkan" class="w-full h-full object-cover object-top transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <div class="p-gutter-md flex flex-col justify-between flex-1 gap-gutter-sm">
+                  <header>
+                    <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Charcoal Heritage Achkan</h3>
+                  </header>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$560</span>
+                    <span class="inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                      <span class="material-symbols-outlined text-[15px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      5.0 (62)
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Product 5 -->
+              <a href="#product-5" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <div class="aspect-[3/4] w-full bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0uR9rR_JWopZZIiQT3SQIEDGDKxJ9s7QMe4sRoVwZlDDUBawuTaYAjrps9mVd4vylxNVIOyVnqM2YnRvnJ-DgW4dB1bQ2F-vHR16RCNDrnYFrm75MmlK0mPLOx7H4hzn86pbnMbzfvhs6q02mp8n5cJ03l8Zuan5tSCxo6Twr0nkwcasFnwEMf7lVfIw68CYbgdr2dGguwAETgfEJygIp5zNk6WQ0G1dHqzl2A65wRCLU" alt="Espresso Pleated Trousers" class="w-full h-full object-cover object-top transition-transform duration-media-zoom ease-media-zoom group-hover:scale-105">
+                </div>
+                <div class="p-gutter-md flex flex-col justify-between flex-1 gap-gutter-sm">
+                  <header>
+                    <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Espresso Pleated Trousers</h3>
+                  </header>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$245</span>
+                    <span class="inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                      <span class="material-symbols-outlined text-[15px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      4.8 (112)
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Our Promise Metrics Bar -->
+        <section id="our-story" class="px-gutter-lg lg:px-page-margin py-section-sm bg-light-surface-container-low border-t border-light-outline-variant">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-secondary uppercase tracking-widest" data-design-text-token="label-sm">
+                Our Promise
+              </span>
+              <h2 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+                Crafted in Quiet Continuity
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                Every Zayr garment passes through eighteen pairs of skilled hands—from hand-spun yarn selection to final steam pressing.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">content_cut</span>
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">40+</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Master Tailors</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">eco</span>
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">100%</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Natural Fibers</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">schedule</span>
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">72h</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Hand-Finishing</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">verified</span>
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">18</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Heritage Looms</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 8. Newsletter Strip & 4-Column Footer -->
+      <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+        <!-- Newsletter Strip -->
+        <div class="px-gutter-lg lg:px-page-margin py-gutter-xl border-b border-light-outline-variant flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Join the Atelier Ledger
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Receive private invitations to seasonal releases and trunk shows.
+            </p>
+          </div>
+
+          <form class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm w-full lg:w-auto" onsubmit="return false;">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full sm:w-80">
+              <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Email Address</span>
+              <span class="absolute left-4 text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">mail</span>
+              </span>
+              <input type="email" placeholder="atelier@domain.com" inputmode="email" class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-11 pr-gutter-lg py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3 font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0">
+              <span data-design-text-token="label-lg">Subscribe</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- 4-Column Footer -->
+        <div class="px-gutter-lg lg:px-page-margin py-section-sm grid grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-sm text-light-on-surface uppercase tracking-widest" data-design-text-token="label-sm">Shop</h4>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#kurtas" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Silk Kurtas</a></li>
+              <li><a href="#dress-shirts" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Dress Shirts</a></li>
+              <li><a href="#waistcoats" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Waistcoats</a></li>
+              <li><a href="#trousers" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Tailored Trousers</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-sm text-light-on-surface uppercase tracking-widest" data-design-text-token="label-sm">Customer Care</h4>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#sizing" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Bespoke Sizing Guide</a></li>
+              <li><a href="#shipping" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Shipping &amp; Returns</a></li>
+              <li><a href="#care" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Garment Care</a></li>
+              <li><a href="#appointments" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Private Appointments</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-sm text-light-on-surface uppercase tracking-widest" data-design-text-token="label-sm">About Us</h4>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#our-story" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Our Heritage</a></li>
+              <li><a href="#looms" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Artisan Looms</a></li>
+              <li><a href="#atelier" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Flagship Ateliers</a></li>
+              <li><a href="#journal" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Editorial Journal</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-sm text-light-on-surface uppercase tracking-widest" data-design-text-token="label-sm">Follow Us</h4>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#instagram" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Instagram</a></li>
+              <li><a href="#pinterest" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Pinterest</a></li>
+              <li><a href="#youtube" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-md">Atelier Film</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Brand Wordmark Bar -->
+        <div class="px-gutter-lg lg:px-page-margin py-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm bg-light-surface">
+          <span class="font-headline text-title-lg tracking-wider text-light-primary" data-design-text-token="title-lg">ZAYR ATELIER</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">© 2026 Zayr Atelier. All rights reserved.</span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+
+
+</body></html>

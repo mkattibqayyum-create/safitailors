@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized workshop administrator record granting RBAC permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "manager"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "PublicCatalogItem": {
+      "title": "PublicCatalogItem",
+      "description": "Publicly readable garment category and active rate configuration synced to the storefront and AI chatbot.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "baseRate": { "type": "number" },
+        "description": { "type": "string", "maxLength": 400 },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "name", "category", "baseRate", "isPublic", "updatedAt"]
+    },
+    "PublicOrderStatus": {
+      "title": "PublicOrderStatus",
+      "description": "Non-PII tracking projection for public lookup by Order ID without exposing customer phone or address.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "garmentType": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending Approval", "Received", "Cutting", "Stitching", "Pressing/QC", "Ready", "Delivered"]
+        },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "totalCost": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "remainingBalance": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "garmentType", "status", "dueDate", "totalCost", "amountPaid", "remainingBalance", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Private customer CRM record containing PII (restricted strictly to admin).",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "headCustomerId": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "name", "phone", "ownerId", "createdAt", "updatedAt"]
+    },
+    "MeasurementSnapshot": {
+      "title": "MeasurementSnapshot",
+      "description": "Immutable historical body measurement record attached to a customer.",
+      "type": "object",
+      "properties": {
+        "measurementId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "garmentCategory": { "type": "string", "maxLength": 80 },
+        "neck": { "type": "number" },
+        "chest": { "type": "number" },
+        "waist": { "type": "number" },
+        "shoulder": { "type": "number" },
+        "sleeve": { "type": "number" },
+        "length": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["measurementId", "customerId", "garmentCategory", "recordedBy", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Bespoke tailoring order with fabric asset tags, add-ons, financial ledger, and Kanban status.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "garmentType": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending Approval", "Received", "Cutting", "Stitching", "Pressing/QC", "Ready", "Delivered"]
+        },
+        "source": { "type": "string", "enum": ["online", "instore"] },
+        "fabricOrigin": { "type": "string", "enum": ["in-person", "courier", "atelier"] },
+        "measurementMode": { "type": "string", "enum": ["online", "dukaan"] },
+        "fabricRack": { "type": "string", "maxLength": 40 },
+        "fabricMeters": { "type": "number" },
+        "fabricColor": { "type": "string", "maxLength": 40 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "totalCost": { "type": "number" },
+        "discount": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "karigarId": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "customerName", "garmentType", "status", "source", "dueDate", "totalCost", "discount", "amountPaid", "createdAt", "updatedAt"]
+    },
+    "Karigar": {
+      "title": "Karigar",
+      "description": "Workshop craftsman profile and piece-rate payout tracking.",
+      "type": "object",
+      "properties": {
+        "karigarId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "baseSuitRate": { "type": "number" },
+        "advanceBalance": { "type": "number" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["karigarId", "name", "specialty", "baseSuitRate", "advanceBalance", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Raw material supply item tracked for stock levels and low-stock alerts.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "unit": { "type": "string", "maxLength": 32 },
+        "quantity": { "type": "number" },
+        "reorderThreshold": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "name", "unit", "quantity", "reorderThreshold", "unitCost", "updatedAt"]
+    },
+    "RateConfig": {
+      "title": "RateConfig",
+      "description": "Base garment stitching rate or styling add-on fee synchronized with storefront and AI chatbot.",
+      "type": "object",
+      "properties": {
+        "rateId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["base", "addon", "karigar"] },
+        "price": { "type": "number" },
+        "karigarPayout": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rateId", "name", "type", "price", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operational workshop expense with reference numbers such as LESCO bill IDs.",
+      "type": "object",
+      "properties": {
+        "expenseId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Utilities", "Refreshments", "Repairs", "Rent", "Supplies", "Misc"] },
+        "amount": { "type": "number" },
+        "referenceNote": { "type": "string", "maxLength": 200 },
+        "date": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["expenseId", "title", "category", "amount", "date", "createdAt"]
+    },
+    "GarmentCategory": {
+      "title": "GarmentCategory",
+      "description": "Built-in or custom garment category and measurement template field definitions.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "basePrice": { "type": "number" },
+        "isDefault": { "type": "boolean" },
+        "fieldCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "name", "basePrice", "isDefault", "fieldCount", "updatedAt"]
+    },
+    "BroadcastLog": {
+      "title": "BroadcastLog",
+      "description": "Log of festive/seasonal WhatsApp promotional broadcasts.",
+      "type": "object",
+      "properties": {
+        "broadcastId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 600 },
+        "audienceCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["broadcastId", "title", "message", "audienceCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin documents for Saifi Tailors."
+    },
+    "/publicCatalog/{itemId}": {
+      "schema": { "$ref": "#/entities/PublicCatalogItem" },
+      "description": "Public storefront catalog and rates mirror."
+    },
+    "/publicOrderStatus/{orderId}": {
+      "schema": { "$ref": "#/entities/PublicOrderStatus" },
+      "description": "Non-PII public order tracking statuses."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Private customer CRM profiles."
+    },
+    "/customers/{customerId}/measurements/{measurementId}": {
+      "schema": { "$ref": "#/entities/MeasurementSnapshot" },
+      "description": "Immutable measurement history audit log per customer."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Full workshop orders and online bookings."
+    },
+    "/karigars/{karigarId}": {
+      "schema": { "$ref": "#/entities/Karigar" },
+      "description": "Craftsmen accounts and piece-rate ledger info."
+    },
+    "/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Raw material inventory counts and reorder thresholds."
+    },
+    "/rates/{rateId}": {
+      "schema": { "$ref": "#/entities/RateConfig" },
+      "description": "Master stitching and add-on rates engine."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Workshop operational overhead expenses."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/GarmentCategory" },
+      "description": "Default and custom garment measurement templates."
+    },
+    "/broadcasts/{broadcastId}": {
+      "schema": { "$ref": "#/entities/BroadcastLog" },
+      "description": "WhatsApp promotional broadcast campaign logs."
+    }
+  }
+}

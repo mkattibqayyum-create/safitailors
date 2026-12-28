@@ -1,0 +1,6 @@
+{
+  "name": "Saifi Tailors — Bespoke Menswear Atelier & Management",
+  "description": "Luxury bespoke tailoring storefront with custom order builder, public order tracking, AI WhatsApp concierge, and complete 9-module workshop management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

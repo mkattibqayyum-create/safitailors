@@ -1,0 +1,297 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isVerified() { return isSignedIn() && request.auth.token.email_verified == true; }
+    function isOwner(uid) { return isVerified() && request.auth.uid == uid; }
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'kattibmalik@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAdmin(d) {
+      return d.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+        d.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        isValidId(d.uid) &&
+        d.email is string && d.email.size() <= 200 &&
+        d.role in ['owner', 'manager'] &&
+        (!('displayName' in d) || (d.displayName is string && d.displayName.size() <= 120)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidPublicCatalogItem(d) {
+      return d.keys().hasAll(['itemId', 'name', 'category', 'baseRate', 'isPublic', 'updatedAt']) &&
+        d.keys().hasOnly(['itemId', 'name', 'category', 'baseRate', 'description', 'isPublic', 'updatedAt']) &&
+        isValidId(d.itemId) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 100 &&
+        d.category is string && d.category.size() >= 1 && d.category.size() <= 60 &&
+        d.baseRate is number && d.baseRate >= 0 && d.baseRate <= 1000000 &&
+        (!('description' in d) || (d.description is string && d.description.size() <= 400)) &&
+        d.isPublic is bool &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidPublicOrderStatus(d) {
+      return d.keys().hasAll(['orderId', 'garmentType', 'status', 'dueDate', 'totalCost', 'amountPaid', 'remainingBalance', 'updatedAt']) &&
+        d.keys().hasOnly(['orderId', 'garmentType', 'status', 'dueDate', 'totalCost', 'amountPaid', 'remainingBalance', 'updatedAt']) &&
+        isValidId(d.orderId) &&
+        d.garmentType is string && d.garmentType.size() >= 1 && d.garmentType.size() <= 80 &&
+        d.status in ['Pending Approval', 'Received', 'Cutting', 'Stitching', 'Pressing/QC', 'Ready', 'Delivered'] &&
+        d.dueDate is string && d.dueDate.size() >= 1 && d.dueDate.size() <= 32 &&
+        d.totalCost is number && d.totalCost >= 0 &&
+        d.amountPaid is number && d.amountPaid >= 0 &&
+        d.remainingBalance is number && d.remainingBalance >= 0 &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidCustomer(d) {
+      return d.keys().hasAll(['customerId', 'name', 'phone', 'ownerId', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['customerId', 'name', 'phone', 'email', 'address', 'headCustomerId', 'notes', 'ownerId', 'createdAt', 'updatedAt']) &&
+        isValidId(d.customerId) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 120 &&
+        d.phone is string && d.phone.size() >= 6 && d.phone.size() <= 32 &&
+        (!('email' in d) || (d.email is string && d.email.size() <= 200)) &&
+        (!('address' in d) || (d.address is string && d.address.size() <= 300)) &&
+        (!('headCustomerId' in d) || (d.headCustomerId is string && d.headCustomerId.size() <= 64)) &&
+        (!('notes' in d) || (d.notes is string && d.notes.size() <= 500)) &&
+        isValidId(d.ownerId) &&
+        d.createdAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidMeasurement(d) {
+      return d.keys().hasAll(['measurementId', 'customerId', 'garmentCategory', 'recordedBy', 'createdAt']) &&
+        d.keys().hasOnly(['measurementId', 'customerId', 'garmentCategory', 'neck', 'chest', 'waist', 'shoulder', 'sleeve', 'length', 'notes', 'recordedBy', 'createdAt']) &&
+        isValidId(d.measurementId) &&
+        isValidId(d.customerId) &&
+        d.garmentCategory is string && d.garmentCategory.size() >= 1 && d.garmentCategory.size() <= 80 &&
+        (!('neck' in d) || (d.neck is number && d.neck >= 0 && d.neck <= 100)) &&
+        (!('chest' in d) || (d.chest is number && d.chest >= 0 && d.chest <= 120)) &&
+        (!('waist' in d) || (d.waist is number && d.waist >= 0 && d.waist <= 120)) &&
+        (!('shoulder' in d) || (d.shoulder is number && d.shoulder >= 0 && d.shoulder <= 100)) &&
+        (!('sleeve' in d) || (d.sleeve is number && d.sleeve >= 0 && d.sleeve <= 100)) &&
+        (!('length' in d) || (d.length is number && d.length >= 0 && d.length <= 150)) &&
+        (!('notes' in d) || (d.notes is string && d.notes.size() <= 400)) &&
+        d.recordedBy is string && d.recordedBy.size() >= 1 && d.recordedBy.size() <= 128 &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidOrder(d) {
+      return d.keys().hasAll(['orderId', 'userId', 'customerName', 'garmentType', 'status', 'source', 'dueDate', 'totalCost', 'discount', 'amountPaid', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['orderId', 'userId', 'customerId', 'customerName', 'garmentType', 'status', 'source', 'fabricOrigin', 'measurementMode', 'fabricRack', 'fabricMeters', 'fabricColor', 'dueDate', 'totalCost', 'discount', 'amountPaid', 'karigarId', 'notes', 'createdAt', 'updatedAt']) &&
+        isValidId(d.orderId) &&
+        isValidId(d.userId) &&
+        (!('customerId' in d) || (d.customerId is string && d.customerId.size() <= 64)) &&
+        d.customerName is string && d.customerName.size() >= 1 && d.customerName.size() <= 120 &&
+        d.garmentType is string && d.garmentType.size() >= 1 && d.garmentType.size() <= 80 &&
+        d.status in ['Pending Approval', 'Received', 'Cutting', 'Stitching', 'Pressing/QC', 'Ready', 'Delivered'] &&
+        d.source in ['online', 'instore'] &&
+        (!('fabricOrigin' in d) || d.fabricOrigin in ['in-person', 'courier', 'atelier']) &&
+        (!('measurementMode' in d) || d.measurementMode in ['online', 'dukaan']) &&
+        (!('fabricRack' in d) || (d.fabricRack is string && d.fabricRack.size() <= 40)) &&
+        (!('fabricMeters' in d) || (d.fabricMeters is number && d.fabricMeters >= 0 && d.fabricMeters <= 100)) &&
+        (!('fabricColor' in d) || (d.fabricColor is string && d.fabricColor.size() <= 40)) &&
+        d.dueDate is string && d.dueDate.size() >= 1 && d.dueDate.size() <= 32 &&
+        d.totalCost is number && d.totalCost >= 0 && d.totalCost <= 5000000 &&
+        d.discount is number && d.discount >= 0 && d.discount <= 5000000 &&
+        d.amountPaid is number && d.amountPaid >= 0 && d.amountPaid <= 5000000 &&
+        (!('karigarId' in d) || (d.karigarId is string && d.karigarId.size() <= 64)) &&
+        (!('notes' in d) || (d.notes is string && d.notes.size() <= 600)) &&
+        d.createdAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidKarigar(d) {
+      return d.keys().hasAll(['karigarId', 'name', 'specialty', 'baseSuitRate', 'advanceBalance', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['karigarId', 'name', 'specialty', 'phone', 'baseSuitRate', 'advanceBalance', 'userId', 'createdAt', 'updatedAt']) &&
+        isValidId(d.karigarId) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 120 &&
+        d.specialty is string && d.specialty.size() >= 1 && d.specialty.size() <= 120 &&
+        (!('phone' in d) || (d.phone is string && d.phone.size() <= 32)) &&
+        d.baseSuitRate is number && d.baseSuitRate >= 0 && d.baseSuitRate <= 500000 &&
+        d.advanceBalance is number && d.advanceBalance >= 0 && d.advanceBalance <= 1000000 &&
+        (!('userId' in d) || (d.userId is string && d.userId.size() <= 128)) &&
+        d.createdAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidInventoryItem(d) {
+      return d.keys().hasAll(['itemId', 'name', 'unit', 'quantity', 'reorderThreshold', 'unitCost', 'updatedAt']) &&
+        d.keys().hasOnly(['itemId', 'name', 'unit', 'quantity', 'reorderThreshold', 'unitCost', 'updatedAt']) &&
+        isValidId(d.itemId) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 120 &&
+        d.unit is string && d.unit.size() >= 1 && d.unit.size() <= 32 &&
+        d.quantity is number && d.quantity >= 0 && d.quantity <= 1000000 &&
+        d.reorderThreshold is number && d.reorderThreshold >= 0 && d.reorderThreshold <= 1000000 &&
+        d.unitCost is number && d.unitCost >= 0 && d.unitCost <= 1000000 &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidRateConfig(d) {
+      return d.keys().hasAll(['rateId', 'name', 'type', 'price', 'updatedAt']) &&
+        d.keys().hasOnly(['rateId', 'name', 'type', 'price', 'karigarPayout', 'updatedAt']) &&
+        isValidId(d.rateId) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 120 &&
+        d.type in ['base', 'addon', 'karigar'] &&
+        d.price is number && d.price >= 0 && d.price <= 1000000 &&
+        (!('karigarPayout' in d) || (d.karigarPayout is number && d.karigarPayout >= 0 && d.karigarPayout <= 1000000)) &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidExpense(d) {
+      return d.keys().hasAll(['expenseId', 'title', 'category', 'amount', 'date', 'createdAt']) &&
+        d.keys().hasOnly(['expenseId', 'title', 'category', 'amount', 'referenceNote', 'date', 'createdAt']) &&
+        isValidId(d.expenseId) &&
+        d.title is string && d.title.size() >= 1 && d.title.size() <= 140 &&
+        d.category in ['Utilities', 'Refreshments', 'Repairs', 'Rent', 'Supplies', 'Misc'] &&
+        d.amount is number && d.amount >= 0 && d.amount <= 10000000 &&
+        (!('referenceNote' in d) || (d.referenceNote is string && d.referenceNote.size() <= 200)) &&
+        d.date is string && d.date.size() >= 1 && d.date.size() <= 32 &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidCategory(d) {
+      return d.keys().hasAll(['categoryId', 'name', 'basePrice', 'isDefault', 'fieldCount', 'updatedAt']) &&
+        d.keys().hasOnly(['categoryId', 'name', 'basePrice', 'isDefault', 'fieldCount', 'updatedAt']) &&
+        isValidId(d.categoryId) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 80 &&
+        d.basePrice is number && d.basePrice >= 0 && d.basePrice <= 1000000 &&
+        d.isDefault is bool &&
+        d.fieldCount is number && d.fieldCount >= 1 && d.fieldCount <= 40 &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidBroadcast(d) {
+      return d.keys().hasAll(['broadcastId', 'title', 'message', 'audienceCount', 'createdAt']) &&
+        d.keys().hasOnly(['broadcastId', 'title', 'message', 'audienceCount', 'createdAt']) &&
+        isValidId(d.broadcastId) &&
+        d.title is string && d.title.size() >= 1 && d.title.size() <= 120 &&
+        d.message is string && d.message.size() >= 1 && d.message.size() <= 600 &&
+        d.audienceCount is number && d.audienceCount >= 0 &&
+        d.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) && isAdmin() && isValidAdmin(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(uid) && isAdmin() && isValidAdmin(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    match /publicCatalog/{itemId} {
+      allow get: if isValidId(itemId) && existing().isPublic == true;
+      allow list: if resource.data.isPublic == true;
+      allow create: if isValidId(itemId) && isAdmin() && isValidPublicCatalogItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId) && isAdmin() && isValidPublicCatalogItem(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    match /publicOrderStatus/{orderId} {
+      allow get: if isValidId(orderId);
+      allow list: if false;
+      allow create: if isValidId(orderId) && isAdmin() && isValidPublicOrderStatus(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId) && isAdmin() && isValidPublicOrderStatus(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    match /customers/{customerId} {
+      allow get: if isValidId(customerId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(customerId) && isAdmin() && isValidCustomer(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(customerId) && isValidCustomer(incoming()) && isAdmin() && incoming().createdAt == existing().createdAt && incoming().ownerId == existing().ownerId && incoming().updatedAt == request.time;
+      allow delete: if isValidId(customerId) && isAdmin();
+
+      match /measurements/{measurementId} {
+        allow get: if isValidId(customerId) && isValidId(measurementId) && isAdmin() && exists(/databases/$(database)/documents/customers/$(customerId));
+        allow list: if isAdmin() && exists(/databases/$(database)/documents/customers/$(customerId));
+        allow create: if isValidId(customerId) && isValidId(measurementId) && isAdmin() && exists(/databases/$(database)/documents/customers/$(customerId)) && isValidMeasurement(incoming()) && incoming().customerId == customerId && incoming().recordedBy == request.auth.uid && incoming().createdAt == request.time;
+        allow update, delete: if false; // Immutable measurement audit log
+      }
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (isAdmin() || isOwner(existing().userId));
+      allow list: if isAdmin() || (isVerified() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(orderId) && isValidOrder(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time && (
+        isAdmin() || (
+          isVerified() &&
+          incoming().userId == request.auth.uid &&
+          incoming().source == 'online' &&
+          incoming().status == 'Pending Approval'
+        )
+      );
+      allow update: if isValidId(orderId) && isValidOrder(incoming()) && incoming().createdAt == existing().createdAt && incoming().userId == existing().userId && incoming().updatedAt == request.time && (
+        isAdmin() || (
+          isOwner(existing().userId) &&
+          existing().status != 'Delivered' &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'fabricOrigin', 'updatedAt'])
+        )
+      );
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    match /karigars/{karigarId} {
+      allow get: if isValidId(karigarId) && (isAdmin() || (isVerified() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isVerified() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(karigarId) && isAdmin() && isValidKarigar(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(karigarId) && isValidKarigar(incoming()) && isAdmin() && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(karigarId) && isAdmin();
+    }
+
+    match /inventory/{itemId} {
+      allow get: if isValidId(itemId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(itemId) && isAdmin() && isValidInventoryItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId) && isValidInventoryItem(incoming()) && isAdmin() && incoming().updatedAt == request.time;
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    match /rates/{rateId} {
+      allow get: if isValidId(rateId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(rateId) && isAdmin() && isValidRateConfig(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(rateId) && isValidRateConfig(incoming()) && isAdmin() && incoming().updatedAt == request.time;
+      allow delete: if isValidId(rateId) && isAdmin();
+    }
+
+    match /expenses/{expenseId} {
+      allow get: if isValidId(expenseId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(expenseId) && isAdmin() && isValidExpense(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(expenseId) && isValidExpense(incoming()) && isAdmin() && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(expenseId) && isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(categoryId) && isAdmin() && isValidCategory(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(categoryId) && isValidCategory(incoming()) && isAdmin() && incoming().isDefault == existing().isDefault && incoming().updatedAt == request.time;
+      allow delete: if isValidId(categoryId) && isAdmin() && existing().isDefault == false;
+    }
+
+    match /broadcasts/{broadcastId} {
+      allow get: if isValidId(broadcastId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(broadcastId) && isAdmin() && isValidBroadcast(incoming()) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(broadcastId) && isAdmin();
+    }
+  }
+}
